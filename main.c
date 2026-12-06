@@ -6,7 +6,7 @@
 #include <wlr/render/allocator.h>
 
 // For the basic setup of the compositor I'll most likely keep using tinywl as the main point of reference. 
-// But for the actual behaviour, something like driftwm could be better..? (Though it's written in Rust)
+// But for the actual behaviour, a spatial canvas-styled compositor (driftwm, halley, hevel, ...) could be better..?
 
 struct waypoint_server
 {
@@ -35,7 +35,8 @@ int main(void)
 
 	// Abstracts the graphics APIs
 	server.renderer = wlr_renderer_autocreate(server.backend);
-	if (server.renderer == NULL) {
+	if (server.renderer == NULL)
+	{
 		wlr_log(WLR_ERROR, "failed to create wlr_renderer");
 		return 1;
 	}
@@ -45,7 +46,8 @@ int main(void)
 
 	// The bridge between the renderer and backend, allowing wlroots to render on the screen
 	server.allocator = wlr_allocator_autocreate(server.backend, server.renderer);
-	if (server.allocator == NULL) {
+	if (server.allocator == NULL)
+	{
 		wlr_log(WLR_ERROR, "failed to create wlr_allocator");
 		return 1;
 	}
